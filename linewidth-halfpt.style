@@ -1,0 +1,6 @@
+*! linewidth-halfpt.style: a 0.5-point line (the frames, ticks and zero lines of the house
+*  style). Found by scheme-thesis.scheme in this folder.
+sequence 2301
+label "0.5 point"
+set val        .5
+set sztype     points

@@ -1,0 +1,72 @@
+*! scheme-thesis.scheme: the look of every F-chain figure (the house style, 27 November 2026)
+* Set by 00_Master.do (set scheme thesis), with the colours (the globals c_* of the SETTINGS
+*   block); the font, Times New Roman, is set when a figure is saved (bm_export). Figures are
+*   drawn at their print size and placed in the thesis without scaling: the width of the
+*   page's text, 6.3 inches, or 5 inches for a single panel (SETTINGS: fig_w, fig_ws); text
+*   in points, the same in every figure and panel (panels: by(..., iscale(1)) and graph
+*   combine, iscale(1), in the do-files keep it from shrinking). The 9-point text and the
+*   0.5-point lines are the styles gsize-9-pt.style and linewidth-halfpt.style, in this
+*   folder.
+#include s2color
+sequence 2600
+label "thesis (house style)"
+
+* --- Size: the print width of a thesis page, in inches ---
+graphsize x            6.3
+graphsize y            4
+
+* --- White everywhere, no outer border ---
+color background       white
+color foreground       black
+color plotregion       white
+color matrix_plotregion white
+color box              white
+color textbox          white
+color mat_label_box    white
+color filled           white
+color bylabel_outline  white
+color legend           white
+color legend_line      white
+color heading          black
+color subheading       black
+
+* --- A black frame of 0.5 points round every plot region (each panel); no axis lines; ticks
+*     inside ---
+color plotregion_line  black
+linewidth plotregion   halfpt
+color axisline         none
+tickposition axis_tick inside
+color tick             black
+linewidth tick         halfpt
+gsize tick             3-pt
+
+* --- No grid; y labels horizontal ---
+yesno draw_major_grid  no
+yesno draw_major_hgrid no
+yesno draw_major_vgrid no
+anglestyle vertical_tick horizontal
+
+* --- Text in points: 9 for tick labels and legends, 10 for axis and panel titles ---
+gsize tick_label       9-pt
+gsize axis_title       10-pt
+gsize key_label        9-pt
+gsize subheading       10-pt
+gsize heading          10-pt
+gsize text_option      9-pt
+
+* --- Legend: under the plot, no frame, short keys ---
+clockdir legend_position     6
+clockdir by_legend_position  6
+gsize legend_key_xsize       8
+
+* --- Lines drawn by xline() and yline(), the zero lines: solid, light grey, 0.5 points ---
+color xyline           "200 200 200"
+color refline          "200 200 200"
+linepattern xyline     solid
+linepattern refline    solid
+linewidth xyline       halfpt
+linewidth refline      halfpt
+
+* --- Panels (by()): little space between them ---
+margin by_indiv        vsmall
+margin plotregion      small

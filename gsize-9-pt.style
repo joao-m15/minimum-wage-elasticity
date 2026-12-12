@@ -1,0 +1,6 @@
+*! gsize-9-pt.style: 9-point text (axis and panel titles of the house style; Stata names
+*  only 6, 8, 10, 12... points). Found by scheme-thesis.scheme in this folder.
+sequence 6009
+label "9 point"
+set val         9
+set sztype     points
